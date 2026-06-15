@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: polla-mundialista
+    ports:
+      - "8989:8989"
+    volumes:
+      - .:/polla-mundialista
+      - /polla-mundialista/node_modules
+    environment:
+      - NODE_ENV=development
+    # Forzamos el uso de un shell plano para que no busque un archivo llamado "dev"
+    command: npm run dev
